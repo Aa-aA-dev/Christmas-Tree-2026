@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050e1d">
+<title>冬夜星愿 II · 粒子圣诞树</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath fill='%23ffd98c' d='M30 1 38 21 59 22 43 36 48 58 30 46 12 58 17 36 1 22 22 21Z'/%3E%3C/svg%3E">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <g id="palm"><path d="M6.6 13V5.7a1.48 1.48 0 0 1 2.96 0v5.1-7.4a1.48 1.48 0 0 1 2.96 0v7.1-6.6a1.48 1.48 0 0 1 2.96 0v7.4-5.1a1.48 1.48 0 0 1 2.96 0v8.5c0 4.2-2.5 7-6.6 7-3.1 0-5.2-1.5-6.7-3.9l-2.9-5.1c-.85-1.65 1.13-3.13 2.5-1.8l1.86 2.1Z" transform="translate(1)"/></g>
+  <g id="atlas"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></g>
+  <g id="ring"><circle cx="12" cy="12" r="6.7"/><ellipse cx="12" cy="12" rx="11.2" ry="3.4" transform="rotate(-29 12 12)"/></g>
+  <g id="disperse"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l5 5m6 6 5 5M4 20l5-5m6-6 5-5"/></g>
+  <g id="aurora"><path d="M2 17q6-11 10-7t10-7M2 12q6-11 10-7t10-3M2 22q6-11 10-7t10-6"/></g>
+  <g id="fire"><path d="M12 1v5m0 12v5M1 12h5m12 0h5M4 4l4 4m8 8 4 4M4 20l4-4m8-8 4-4m-6 7 1-2m-6 6 1-2m5 1 2 1M7 9l2 1"/></g>
+  <g id="heart"><path d="M12 21C8 18 2 14 2 8a5.5 5.5 0 0 1 10-2A5.5 5.5 0 0 1 22 8c0 6-6 10-10 13Z"/></g>
+  <g id="undo"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.8 8"/></g>
+  <g id="comet"><circle cx="7" cy="17" r="4"/><path d="m4 14 9-9m-3 15L21 9m-8 2 8-8"/></g>
+  <g id="cam"><rect x="1.8" y="5" width="14.5" height="14" rx="3"/><path d="m16.5 10 5.5-3v10l-5.5-3"/></g>
+  <g id="eye"><path d="M2 12Q12 -3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></g>
+  <path id="twig" d="M12 1v11M9.2 3.3 12 6l2.8-2.7"/>
+  <g id="snow"><use href="#twig"/><use href="#twig" transform="rotate(60 12 12)"/><use href="#twig" transform="rotate(120 12 12)"/><use href="#twig" transform="rotate(180 12 12)"/><use href="#twig" transform="rotate(240 12 12)"/><use href="#twig" transform="rotate(300 12 12)"/></g>
+  <g id="sound"><path d="M9 17.3V5l11-2v12.3M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5" transform="rotate(-20 6 18)"/><ellipse cx="17" cy="16" rx="3" ry="2.5" transform="rotate(-20 17 16)"/></g>
+  <g id="expand"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></g>
+  <g id="collapse"><path d="M4 8h4V4m8 0v4h4M4 16h4v4m8 0v-4h4"/></g>
+  <g id="spark"><path d="M10 4c1.1 6 2.8 7.9 8 9-5.2 1-6.9 2.8-8 9-1.2-6.2-2.7-8-8-9 5.3-1.1 6.8-3 8-9Z"/><path d="M19 1v6M16 4h6m-2 13v4m-2-2h4"/></g>
+  <g id="camera"><path d="M3 7h3l2-3h8l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></g>
+  <g id="turn"><path d="M6 8C-1 10 0 15 10 16m-3-3 3 3-3 3m7-3c10-1 11-6 4-8M12 4v7"/></g>
+  <g id="bulb"><path d="M8.5 16.6c0-3.6-3-4.1-3-8a6.5 6.5 0 0 1 13 0c0 3.9-3 4.4-3 8zm.8 3h5.4M11 22h2"/></g>
+  <g id="x"><path d="M5 5l14 14M19 5 5 19"/></g>
+</defs>
+</svg>
+<main id="stage">
+  <canvas id="back" aria-hidden="true"></canvas>
+  <canvas id="atmos" aria-hidden="true"></canvas>
+  <canvas id="tree" aria-hidden="true"></canvas>
+  <canvas id="magic" tabindex="0" role="button" aria-label="互动圣诞树。左右方向键旋转，空格键散开或聚拢，回车键点亮星星，G 键打开礼物。"></canvas>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" class="emblem" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.55" fill="none" stroke-linejoin="round"><path d="M20 2 24 15 36 20 24 24 20 38 16 24 4 20 16 15Z"/><path d="m8 8 8 8M24 24l8 8m-24 0 8-8m8-8 8-8"/></g>
+        <path fill="currentColor" d="m20 9 2 9 8 2-8 2-2 9-2-9-8-2 8-2Z"/><circle cx="33" cy="6" r="1.7" fill="currentColor"/>
+      </svg>
+      <span>冬夜星愿</span>
+    </div>
+    <button id="home" class="mini" hidden>‹　返回贺卡</button>
+    <div class="tools">
+      <button id="stop" class="mini" hidden><i></i>关闭手势</button>
+      <button id="writeBtn" class="mini" aria-label="写下心愿"><svg><use href="#spark"/></svg><span>写下心愿</span></button>
+      <button id="saveBtn" class="round" aria-label="保存贺卡"><svg><use href="#camera"/></svg></button>
+      <button id="musicBtn" class="round" aria-label="播放音乐" aria-pressed="false" hidden><svg><use href="#sound"/></svg></button>
+      <button id="snowBtn" class="round" aria-label="关闭飘雪" aria-pressed="true"><svg><use href="#snow"/></svg></button>
+      <button id="fullBtn" class="round" aria-label="进入全屏"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <section class="intro">
+    <h1><img id="script" alt="Merry Christmas" src="data:image/png;base64,__ART__"></h1>
+    <p id="blessing">愿每一个心愿，都有星光回应</p>
+  </section>
+  <div id="actions">
+    <button class="pill primary" id="start"><svg><use href="#palm"/></svg><span>开启手势</span></button>
+    <button class="pill" id="guideBtn"><svg><use href="#atlas"/></svg>手势图鉴</button>
+  </div>
+  <div class="palette" aria-label="灯光颜色" role="group">
+    <button id="lightBtn" aria-label="关闭灯光" aria-pressed="true"><svg><use href="#bulb"/></svg>灯光</button>
+    <button class="tone" aria-pressed="true" aria-label="鎏金灯光" style="--color:radial-gradient(at 32% 28%,#fff7ca,#ffc462 56%,#c47831)"></button>
+    <button class="tone" aria-pressed="false" aria-label="冰晶灯光" style="--color:radial-gradient(at 32% 28%,#e1fbff,#81cfff 54%,#397ebf)"></button>
+    <button class="tone" aria-pressed="false" aria-label="绯樱灯光" style="--color:linear-gradient(140deg,#ffaf96,#fe73ab 48%,#a477fc)"></button>
+  </div>
+  <nav id="hint" aria-label="粒子与叠加特效">
+    <button data-fx="spread" aria-pressed="false"><svg><use href="#disperse"/></svg><span>散开</span></button>
+    <button data-fx="orbit" aria-pressed="false"><svg><use href="#ring"/></svg>星环</button>
+    <button data-fx="aurora" aria-pressed="false"><svg><use href="#aurora"/></svg>极光</button>
+    <button data-fx="flare" aria-pressed="false"><svg><use href="#fire"/></svg>焰火</button>
+    <button data-fx="heart" aria-pressed="false"><svg><use href="#heart"/></svg>心形</button>
+    <button data-fx="meteor" aria-pressed="false"><svg><use href="#comet"/></svg>流星</button>
+    <button id="reset" aria-label="重置场景" title="重置场景"><svg><use href="#undo"/></svg></button>
+  </nav>
+  <aside id="sensor" hidden>
+    <div id="view"><video id="video" playsinline muted autoplay></video><canvas id="bones" width="360" height="270"></canvas></div>
+    <div id="readout">正在准备</div>
+    <div class="camRow">
+      <button id="peek" aria-label="显示相机画面" title="切换相机预览"><svg><use href="#eye"/></svg></button>
+      <button id="miniGuide">手势图鉴</button>
+      <button id="fold" aria-label="折叠手势面板">−</button>
+    </div>
+  </aside>
+  <button id="unfold" hidden class="mini">手势面板</button>
+  <aside id="prompt" aria-label="手势提示">
+    <div data-pose="palm">张掌 <b>散开</b></div>
+    <div data-pose="fist">握拳 <b>聚拢</b></div>
+    <div data-pose="point">食指 <b>光笔</b></div>
+    <div data-pose="pinch">捏合 <b>引力</b></div>
+    <div data-pose="peace">双指 <b>星环</b></div>
+    <div data-pose="three">三指 <b>极光</b></div>
+    <div data-pose="four">四指 <b>焰火</b></div>
+  </aside>
+  <div id="status" role="status"></div>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+  <h2 id="guideTitle">手势图鉴</h2>
+  <p>手掌朝向镜头，保持手势片刻。双手请分开并完整入镜。</p>
+  <div class="map">
+    <div><i>🖐</i><b>张开手掌</b><span>散成星系</span></div>
+    <div><i>✊</i><b>握拳</b><span>聚回圣诞树</span></div>
+    <div><i>☝</i><b>伸出食指</b><span>指尖画光轨</span></div>
+    <div><i>👌</i><b>拇指食指捏合</b><span>吸引粒子</span></div>
+    <div><i>✌</i><b>食指和中指</b><span>星环</span></div>
+    <div><i>Ⅲ</i><b>伸出三指</b><span>极光</span></div>
+    <div><i>Ⅳ</i><b>四指，收拇指</b><span>焰火</span></div>
+    <div><i>🤟</i><b>拇指＋食指＋小指</b><span>心形</span></div>
+    <div><i>🤘</i><b>食指和小指</b><span>流星</span></div>
+    <div><i>✊✊</i><b>双拳开合／平移</b><span>缩放与旋转</span></div>
+  </div>
+  <p class="tips">星环、极光、焰火、心形和流星可叠加。收手后再次做出相同手势即可关闭，也可直接点击底部按钮。按住鼠标或长按屏幕吸引粒子，左右拖动旋转。</p>
+  <button id="try" class="pill primary"><svg><use href="#palm"/></svg><span>开启手势</span></button>
+  <small>仅在本机识别，不录制、不上传。打开手势后可随时关闭。</small>
+</dialog>
+<dialog id="problem">
+  <button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+  <h2>摄像头暂不可用</h2><p id="problemText"></p>
+  <button class="pill primary" id="retry">重新开启</button>
+  <button id="manual">使用鼠标或触屏</button>
+</dialog>
+<dialog id="wishBox" aria-labelledby="heading">
+  <button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+  <form id="wish">
+    <div class="motif">✧　<span>✦</span>　✧</div>
+    <h2 id="heading">写下心愿</h2>
+    <p>把想说的话，挂在圣诞树上。</p>
+    <label><textarea id="message" rows="3" maxlength="60" placeholder="愿新的一年，我们……" aria-label="心愿内容" required></textarea><small id="counter">0 / 60</small></label>
+    <div class="formrow">
+      <button type="button" id="forget" hidden>摘下心愿</button>
+      <button id="hang" class="primary pill"><svg><use href="#spark"/></svg>挂上心愿</button>
+    </div>
+    <small id="privacy">心愿只保存在本机浏览器中</small>
+  </form>
+</dialog>
+<dialog id="giftBox" aria-labelledby="giftHeading">
+  <button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+  <div class="motif">✧　<span>✦</span>　✧</div>
+  <h2 id="giftHeading">来自冬夜的祝福</h2>
+  <p id="giftText"></p>
+  <button id="acceptGift" class="pill primary">收下祝福</button>
+</dialog>
+<audio id="song" loop preload="none" __MUSIC__></audio>
+<script>
+'use strict';
+(()=>{
+for(const icon of document.querySelectorAll('button svg')) {
+  icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
+}
+__JS__
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+#tree{mix-blend-mode:screen}
+#atmos,#magic,#tree{width:100%;height:100%}
+header{z-index:4}
+.mini{padding:0 18px;height:43px;font-size:14px;color:#ffe5b6;border-radius:30px;border:1px solid #fdd69866;background:#17243c8c;pointer-events:auto}
+#hint{pointer-events:auto;gap:0;bottom:max(2.7vh,env(safe-area-inset-bottom));height:50px;background:linear-gradient(140deg,#112542d6,#061127d9);border:1px solid #c5e1ff38;border-radius:28px;box-shadow:0 5px 24px #0206123b,inset 0 1px #c6e6ff09;padding:0 6px}
+#hint button{height:36px;padding:0 clamp(8px,1vw,18px);font-size:clamp(12px,.97vw,16px);gap:6px;border-radius:24px;color:#d5e2f4;letter-spacing:.05em}
+#hint button svg{color:#b7cae4;width:1.28em;height:1.28em}
+#hint button[aria-pressed=true]{color:#ffe5b2;background:#ffc17620;box-shadow:inset 0 0 0 1px #ffd08d44}
+#hint button[aria-pressed=true] svg{color:#ffd678}
+#hint #reset{padding:0 11px;margin-left:4px;position:relative}
+#reset::before{content:"";width:1px;height:14px;background:#fff3;position:absolute;left:-2px}
+#hint #reset svg{color:#efdcb6}
+#stop{color:#ffeade}
+#stop i{background:#ff796b;box-shadow:0 0 11px #ff7161bb;width:8px;height:8px;border-radius:100%}
+.intro,#actions{transition:opacity .36s}
+#stage.focus .intro,#stage.focus #actions,.galaxy .intro,.galaxy #actions{opacity:0;pointer-events:none}
+.focus .brand{display:none}
+#sensor{position:absolute;left:var(--edge);top:16%;width:clamp(150px,14vw,245px);background:linear-gradient(145deg,#0e2239ed,#0d142ac7);padding:6px;border-radius:18px;border:1px solid #b1dbff44;box-shadow:0 6px 28px #0003}
+#view{width:100%;aspect-ratio:4/3;position:relative;border-radius:13px;overflow:hidden;background:radial-gradient(circle,#173256,#071529)}
+video,#bones{width:100%;height:100%;display:block;position:absolute;inset:0}
+video{transform:scaleX(-1);opacity:0;object-fit:fill}
+#sensor.see video{opacity:.77}
+#readout{text-align:center;font:13px/2 "Microsoft YaHei",sans-serif;color:#ffe5b3;min-height:26px;padding-top:4px}
+.camRow{display:flex;justify-content:space-between;align-items:center}
+.camRow button{height:32px;min-width:32px;font-size:12px;color:#c6d9ee}
+#fold{font-size:21px}
+#unfold{position:absolute;top:16%;left:var(--edge)}
+#statusLine{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-size:13px;letter-spacing:.1em;padding:7px 14px;background:#0b1826d4;white-space:nowrap;color:#ffeece;border-radius:20px}
+#status{bottom:14%;z-index:5;max-width:94%;white-space:normal;text-align:center;width:max-content}
+#guide{width:min(600px,94vw);padding:35px 30px 22px;max-height:92dvh;scrollbar-width:thin}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.map div{display:flex;align-items:center;gap:10px;padding:9px 10px;font-size:13px;line-height:1.35;text-align:left;border-radius:12px;background:#0b162d8a;position:relative;flex-wrap:wrap}
+.map i{font:normal 22px/1.4 "Segoe UI Emoji","Apple Color Emoji",sans-serif;min-width:30px;text-align:center;color:#ffd888}
+.map div:last-child i{font-size:15px}
+.map b{font-weight:400;color:#d2e0ee}
+.map span{margin-left:auto;color:#ffdf9e}
+#guide .tips{font-size:13px;letter-spacing:.04em;text-align:left;line-height:1.8;margin:14px 0 18px}
+#guide small{display:block;margin-top:14px}
+#manual{display:block;margin:18px auto 2px;color:#c3d4e5}
+#problemText{line-height:1.8}
+@media(hover:hover){
+ #hint button:hover,.mini:hover,.camRow button:hover{color:#ffe5b7;background:#fff3d315}
+}
+@media(max-width:1110px){
+ #hint button{gap:4px;padding:0 .74vw;font-size:12px}
+ .tools{gap:9px}
+ .round,.mini{height:38px}
+ .round{width:38px}
+}
+@media(min-aspect-ratio:108/100) and (max-width:900px){
+ #hint button{flex-direction:column;gap:2px;font-size:10px;padding:0 10px;height:40px}
+ #hint{height:46px}
+ .palette{gap:1px}
+ .mini{padding:0 10px}
+}
+.compact header{left:15px;right:15px}
+.compact .mini{padding:0 12px;font-size:12px;height:35px}
+.compact .round,.compact #writeBtn{width:34px;height:34px}
+.compact .tools{gap:6px}
+.compact #writeBtn{padding:0}
+.compact #writeBtn span{display:none}
+.compact #hint{gap:0;left:50%;height:clamp(46px,6.4vh,58px);bottom:max(7px,env(safe-area-inset-bottom));padding:0 3px;width:min(95%,480px);justify-content:space-between}
+.compact #hint button{flex-direction:column;gap:3px;line-height:1;font-size:11px;padding:2px 0;width:14%;height:88%;border-radius:18px}
+.compact .palette{right:1px;top:41%}
+.compact #hint #reset{width:11%;padding:0}
+.compact #hint #reset svg{width:1.55em;height:1.55em}
+.compact #sensor{top:9%;width:126px;left:9px;padding:4px}
+.compact #unfold{top:10%;left:12px}
+.compact #readout{font-size:11px;line-height:1.5;padding:3px 0;min-height:0}
+.compact .camRow button{font-size:11px;min-width:27px;height:26px}
+.compact #fold{font-size:20px}
+.compact #home{padding:0 8px}
+.compact.focus #sensor{top:auto;bottom:calc(10vh + env(safe-area-inset-bottom))}
+.compact.focus .palette{top:22%}
+.compact.focus #statusLine{top:9%}
+.compact.focus #unfold{top:18%}
+.compact #status{font-size:12px;bottom:18%}
+.compact .tools #stop{gap:5px;font-size:12px;padding:0 10px}
+@media(max-height:570px) and (orientation:landscape){
+  .mini{height:33px;font-size:12px}.palette{bottom:6px;height:34px}#hint{height:38px;bottom:5px}
+  #hint button{flex-direction:row;gap:5px;padding:0 .86vw;height:29px;font-size:11px}
+  #sensor{top:17%;width:121px}#readout{font-size:11px}#statusLine{top:16%}
+  #hint #reset{padding:0 8px}.camRow button{min-width:26px}
+  #hint button svg{width:1.1em;height:1.1em}
+  .palette button.tone{width:30px}
+}
+@media(max-width:540px){
+ #guide{padding:23px 13px 18px}
+ #guide h2{font-size:22px}
+ #guide p{margin:10px 0 12px;font-size:12px}
+ .map{gap:5px}
+ .map div{font-size:12px;display:grid;grid-template-columns:30px auto;grid-template-rows:auto auto;gap:2px 6px;padding:6px 5px}
+ .map i{grid-row:1/3;font-size:21px}
+ .map div:last-child i{font-size:12px}
+ .map span{margin-left:0}
+ #guide .tips{font-size:12px;margin:10px 0 12px}
+ #guide small{font-size:11px}
+}
+@media(max-width:365px){
+ .compact .tools{gap:4px}.compact .tools .round,.compact #writeBtn{width:30px;height:30px}
+ .compact .tools #stop{font-size:11px;padding:0 7px}.compact .brand{font-size:14px;letter-spacing:.06em;gap:3px}
+ .compact #home{font-size:11px;border:none;padding:0}
+ .compact #actions{gap:9px}
+}
